@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Seedance 登录 / 注册</title>  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body class="auth-center-body">
+  <div class="auth-center-shell">
+    <div class="it-blur-ball it-blur-ball-blue"></div>
+    <div class="it-blur-ball it-blur-ball-cyan"></div>
+
+    <section class="auth-center-card">
+      <div class="auth-center-topbar">
+        <a class="auth-center-brand" href="./index.html">
+          <span class="it-home-brand-icon" aria-hidden="true">S</span>
+          <span>Seedance</span>
+        </a>
+        <a class="auth-center-back" href="./index.html">返回首页</a>
+      </div>
+
+      <div class="auth-center-tabs">
+        <button id="loginTab" class="auth-center-tab active" type="button">登录</button>
+        <button id="registerTab" class="auth-center-tab" type="button">注册</button>
+      </div>
+
+      <div class="auth-center-copy">
+        <h1 id="authCardTitle">登录</h1>
+        <p id="authCopy">输入用户名或邮箱和密码，验证成功后直接进入视频创作台。</p>
+      </div>
+
+      <div class="auth-center-field hidden" id="registerNameWrap">
+        <label for="authName">用户名</label>
+        <input id="authName" type="text" placeholder="设置用户名" />
+      </div>
+
+      <div class="auth-center-field" id="authAccountWrap">
+        <label for="authAccount" id="authAccountLabel">用户名或邮箱</label>
+        <input id="authAccount" type="text" placeholder="输入用户名或邮箱" />
+      </div>
+
+      <div class="auth-center-field hidden" id="registerEmailWrap">
+        <label for="authEmail">邮箱</label>
+        <input id="authEmail" type="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="auth-center-field hidden" id="registerCodeWrap">
+        <label for="authCode">邮箱验证码</label>
+        <div class="auth-center-inline">
+          <input id="authCode" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" />
+          <button id="sendCodeBtn" class="auth-center-send" type="button">发送验证码</button>
+        </div>
+      </div>
+
+      <div class="auth-center-field">
+        <label for="authPassword">密码</label>
+        <input id="authPassword" type="password" placeholder="输入密码" />
+      </div>
+
+      <div class="auth-center-field hidden" id="registerPasswordConfirmWrap">
+        <label for="authPasswordConfirm">确认密码</label>
+        <input id="authPasswordConfirm" type="password" placeholder="再次输入密码" />
+      </div>
+
+      <button id="authSubmitBtn" class="auth-center-submit" type="button">密码登录</button>
+      <div id="authMessage" class="auth-center-message"></div>
+    </section>
+  </div>
+
+  <script src="./auth.js"></script>
+</body>
+</html>

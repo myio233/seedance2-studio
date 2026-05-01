@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Seedance API 调用</title>  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./dream.css" />
+</head>
+<body class="dream-body">
+  <div class="dream-shell">
+    <aside class="dream-sidebar">
+      <div class="dream-brand">
+        <span class="it-home-brand-icon" aria-hidden="true">S</span>
+        <div>
+          <div class="dream-brand-name">Seedance</div>
+          <div class="dream-brand-sub">api console</div>
+        </div>
+      </div>
+      <div class="dream-nav-group">
+        <div class="dream-nav-label">Workspace</div>
+        <a class="dream-nav-item" href="./index.html"><span>首页</span><small>返回首页</small></a>
+        <a class="dream-nav-item" href="./create.html"><span>视频创作</span><small>进入创作页</small></a>
+        <a class="dream-nav-item" href="./wallet.html"><span>积分</span><small>充值与余额</small></a>
+        <a class="dream-nav-item is-active" href="./console.html"><span>API 调用</span><small>API Key 与调用示例</small></a>
+      </div>
+      <div class="dream-side-card dream-side-card-strong">
+        <div class="dream-side-kicker">Compatible API</div>
+        <div class="dream-base-url">https://example.com/api/v3</div>
+        <p>这里创建的 API Key 可直接走兼容接口，适合脚本、自动化和客户接入。</p>
+      </div>
+      <div class="dream-sidebar-footer">
+        <div class="dream-meta-pair"><span>当前站点</span><strong>Seedance Studio</strong></div>
+        <button id="consoleLogoutBtn" class="dream-ghost">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="dream-main">
+      <div class="dream-page-layout">
+        <section class="dream-page-hero">
+          <div>
+            <div class="dream-panel-kicker">API Console</div>
+            <h1>管理 API Key，并直接复制调用示例。</h1>
+            <p class="dream-muted">网页创作和 API 调用共享同一套账户、积分和输出资源。</p>
+          </div>
+          <div class="dream-balance-card">
+            <span>Base URL</span>
+            <strong id="consoleBaseUrl">https://example.com/api/v3</strong>
+            <small>本地联调：http://127.0.0.1:8123/api/v3</small>
+          </div>
+        </section>
+
+        <section class="dream-page-grid">
+          <div class="dream-page-stack">
+            <section class="dream-panel">
+              <div class="dream-panel-head">
+                <div>
+                  <div class="dream-panel-kicker">Keys</div>
+                  <h2>API Key 管理</h2>
+                </div>
+              </div>
+              <div class="console-create-row">
+                <input id="apiKeyName" type="text" placeholder="例如：production / staging / client-demo" />
+                <button id="createApiKeyBtn">添加 Key</button>
+              </div>
+              <div class="wallet-message" id="consoleMessage"></div>
+              <div id="apiKeyList" class="api-key-list"></div>
+            </section>
+          </div>
+
+          <section class="dream-panel code-demo-card">
+            <div class="dream-panel-head">
+              <div>
+                <div class="dream-panel-kicker">Example</div>
+                <h2>调用示例</h2>
+              </div>
+            </div>
+            <pre class="code-block" id="curlExample"></pre>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./console.js"></script>
+</body>
+</html>

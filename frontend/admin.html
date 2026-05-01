@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Admin Portal</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="portal-body">
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <div class="portal-brand">
+        <div class="portal-brand-mark">Y</div>
+        <div>
+          <div class="portal-brand-name">Seedance Studio Admin</div>
+          <div class="portal-brand-sub">Customer Credit Operations</div>
+        </div>
+      </div>
+      <div class="portal-top-actions">
+        <a class="ghost nav-link" href="./index.html">返回客户页</a>
+        <button id="logoutAdminBtn" class="ghost hidden">退出登录</button>
+      </div>
+    </header>
+
+    <section id="adminAuthPanel" class="admin-auth-grid">
+      <div class="hero-panel">
+        <div class="eyebrow">Admin Access</div>
+        <h1>先通过管理员令牌鉴权，再进入客户积分后台。</h1>
+        <p class="hero-copy">
+          这里不再新建客户，只操作已经在客户门户注册过的用户。
+          你可以查看邮箱、当前积分、启用状态，并给指定客户充值积分。
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value">10</div>
+            <div class="hero-stat-label">积分 / 秒</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">Portal</div>
+            <div class="hero-stat-label">仅显示已注册客户</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">Token</div>
+            <div class="hero-stat-label">管理员口令登录</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="auth-card glass admin-login-card">
+        <div class="auth-note">输入 `backend/.env` 中配置的 `ADMIN_TOKEN`，验证成功后才会加载后台数据。</div>
+        <div class="group">
+          <label>
+            <span>ADMIN_TOKEN</span>
+            <input id="adminToken" type="password" placeholder="输入后台令牌" />
+          </label>
+        </div>
+        <button id="loginAdminBtn" class="primary auth-submit">进入管理后台</button>
+        <div id="adminMessage" class="portal-message"></div>
+      </section>
+    </section>
+
+    <main id="adminDashboard" class="workspace hidden">
+      <section class="workspace-hero glass">
+        <div>
+          <div class="eyebrow">Operator Console</div>
+          <h2>已注册客户运营台</h2>
+          <p class="workspace-copy">
+            当前页面只展示在客户门户完成注册的账户。这里的充值单位是积分，客户积分不足时将无法提交生成任务。
+          </p>
+        </div>
+        <div class="balance-card admin-balance-card">
+          <div class="balance-label">已注册客户数</div>
+          <div class="balance-value" id="clientCount">0</div>
+          <div class="balance-help" id="ledgerCount">0 条积分流水</div>
+        </div>
+      </section>
+
+      <div class="workspace-grid admin-workspace-grid">
+        <section class="panel glass portal-side-panel">
+          <div class="panel-head">
+            <h2>客户列表</h2>
+            <button id="refreshAdmin" class="ghost">刷新</button>
+          </div>
+          <div id="clientList" class="admin-list"></div>
+        </section>
+
+        <section class="panel glass portal-form-panel">
+          <div class="panel-head">
+            <h2>积分流水</h2>
+            <div class="status-pill">仅注册客户</div>
+          </div>
+          <div id="ledgerList" class="ledger-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./admin.js"></script>
+</body>
+</html>

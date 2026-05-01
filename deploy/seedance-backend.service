@@ -1,0 +1,16 @@
+[Unit]
+Description=Seedance 2.0 Backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/seedance2-studio/backend
+Environment=PYTHONPATH=/opt/seedance2-studio/backend
+ExecStart=/opt/seedance2-studio/backend/.venv/bin/python /opt/seedance2-studio/backend/run.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

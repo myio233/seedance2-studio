@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Seedance 文档</title>  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body class="auth-center-body">
+  <main class="auth-center-shell">
+    <section class="auth-center-card" style="width:min(880px,100%);">
+      <div class="auth-center-topbar">
+        <a class="auth-center-brand" href="./index.html">
+          <span class="it-home-brand-icon" aria-hidden="true">S</span>
+          <span>Seedance</span>
+        </a>
+        <a class="auth-center-back" href="./index.html">返回首页</a>
+      </div>
+
+      <div class="auth-center-copy">
+        <h1>开发文档</h1>
+        <p>这里先保留最常用的信息，避免首页文档链接跳空页。</p>
+      </div>
+
+      <div class="auth-center-field" id="base-url">
+        <label>Base URL</label>
+        <input type="text" value="https://example.com/api/v3" readonly />
+      </div>
+
+      <div class="auth-center-field">
+        <label>常用页面</label>
+        <div class="auth-center-inline">
+          <a class="it-home-api-btn" href="./console.html">API 调用</a>
+          <a class="it-home-api-btn" href="./create.html">开始创作</a>
+        </div>
+      </div>
+
+      <div class="auth-center-field">
+        <label>常用接口</label>
+        <input type="text" value="POST /api/portal/login | POST /api/portal/register | GET /api/portal/me | POST /api/portal/start" readonly />
+      </div>
+
+      <div class="auth-center-field">
+        <label>说明</label>
+        <p class="auth-center-message">当前站点支持网页创作和 API Key 管理。创作页支持视频生成、首尾帧和参考素材上传；图片生成入口已预留，但当前后端还未接入。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

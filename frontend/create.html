@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Seedance 视频创作</title>  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body class="sg-body">
+  <div class="sg-app">
+    <aside class="sg-rail">
+      <a class="sg-brand" href="./index.html" aria-label="Seedance 首页">
+        <span class="sg-brand-icon" aria-hidden="true">S</span>
+        <span class="sg-brand-name">Seedance</span>
+      </a>
+
+      <div class="sg-rail-group">
+        <button id="newChatBtn" class="sg-rail-btn is-primary" type="button">
+          <span class="sg-rail-btn-icon">+</span>
+          <span class="sg-rail-btn-text">新建对话</span>
+        </button>
+        <button id="historyToggleBtn" class="sg-rail-btn" type="button">
+          <span class="sg-rail-btn-icon">☰</span>
+          <span class="sg-rail-btn-text">会话记录</span>
+        </button>
+        <a class="sg-rail-btn" href="./wallet.html">
+          <span class="sg-rail-btn-icon">¥</span>
+          <span class="sg-rail-btn-text">积分</span>
+        </a>
+        <a class="sg-rail-btn" href="./console.html">
+          <span class="sg-rail-btn-icon">API</span>
+          <span class="sg-rail-btn-text">调用</span>
+        </a>
+      </div>
+
+      <div class="sg-rail-spacer"></div>
+
+      <div class="sg-rail-user">
+        <div class="sg-rail-points">
+          <span>积分</span>
+          <strong id="navPoints">0</strong>
+        </div>
+        <div class="sg-rail-profile">
+          <span id="userEmail">未登录</span>
+          <strong id="userPoints">0 积分</strong>
+        </div>
+        <a id="loginEntry" class="sg-rail-login" href="./auth.html?mode=login&next=./create.html">登录 / 注册</a>
+        <button id="logoutBtn" class="sg-rail-login hidden" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="sg-main">
+      <aside id="historyDrawer" class="sg-history hidden">
+        <div class="sg-history-head">
+          <div>
+            <div class="sg-history-kicker">History</div>
+            <h2>对话记录</h2>
+          </div>
+          <button id="historyCloseBtn" class="sg-history-close" type="button">关闭</button>
+        </div>
+        <div id="conversationList" class="sg-history-list"></div>
+      </aside>
+
+      <section class="sg-stage">
+        <div id="threadViewport" class="sg-thread-viewport">
+          <div id="welcomeState" class="sg-welcome">
+            <div class="sg-welcome-kicker">Seedance Video</div>
+            <h1>从一句话开始，把灵感变成视频。</h1>
+            <p>像在聊天一样描述镜头、动作、主体和风格。创建后，排队、生成、结果都会留在同一条对话流里。</p>
+            <div class="sg-welcome-grid">
+              <button class="sg-starter-card" type="button" data-preset="cinematic">
+                <span class="sg-starter-eyebrow">电影感</span>
+                <strong>夜色街头的人物跟拍</strong>
+                <span>低饱和、高反差、微颗粒，运镜克制。</span>
+              </button>
+              <button class="sg-starter-card" type="button" data-preset="anime">
+                <span class="sg-starter-eyebrow">动漫感</span>
+                <strong>风吹过校园天台</strong>
+                <span>线条干净，角色动作轻盈，氛围柔和。</span>
+              </button>
+              <button class="sg-starter-card" type="button" data-preset="product">
+                <span class="sg-starter-eyebrow">广告片</span>
+                <strong>耳机产品 15 秒短片</strong>
+                <span>干净棚拍，高级灯光，细节特写有节奏。</span>
+              </button>
+            </div>
+            <div class="sg-welcome-suggestions">
+              <button class="sg-suggestion-chip" type="button" data-preset="cinematic">电影感</button>
+              <button class="sg-suggestion-chip" type="button" data-preset="anime">动漫感</button>
+              <button class="sg-suggestion-chip" type="button" data-preset="product">产品广告</button>
+              <button class="sg-suggestion-chip" type="button" data-preset="vlog">Vlog</button>
+            </div>
+          </div>
+
+          <div id="chatThread" class="sg-thread"></div>
+          <div id="threadBottomAnchor"></div>
+        </div>
+
+        <section class="sg-composer-wrap">
+          <div id="assetSheet" class="sg-sheet hidden">
+            <div class="sg-sheet-head">
+              <div>
+                <div class="sg-sheet-kicker">Assets</div>
+                <h3>素材</h3>
+              </div>
+            </div>
+
+            <div id="framesPanel" class="sg-asset-mode">
+              <div class="sg-upload-card">
+                <div class="sg-upload-head">
+                  <strong>首帧</strong>
+                  <button type="button" class="sg-clear-btn" data-clear="firstFrame">删除</button>
+                </div>
+                <label class="sg-upload-btn" for="firstFrame">上传首帧图片</label>
+                <input id="firstFrame" class="file-input" type="file" accept="image/*" />
+                <div id="firstFramePreview" class="sg-preview-grid"></div>
+              </div>
+
+              <div class="sg-upload-card">
+                <div class="sg-upload-head">
+                  <strong>尾帧</strong>
+                  <button type="button" class="sg-clear-btn" data-clear="lastFrame">删除</button>
+                </div>
+                <label class="sg-upload-btn" for="lastFrame">上传尾帧图片</label>
+                <input id="lastFrame" class="file-input" type="file" accept="image/*" />
+                <div id="lastFramePreview" class="sg-preview-grid"></div>
+              </div>
+            </div>
+
+            <div id="referencePanel" class="sg-asset-mode hidden">
+              <div class="sg-upload-card">
+                <div class="sg-upload-head">
+                  <strong>参考图片</strong>
+                  <button type="button" class="sg-clear-btn" data-clear-assets="referenceImages">清空</button>
+                </div>
+                <div class="sg-upload-actions">
+                  <label class="sg-upload-btn" for="referenceImagesSingle">单个添加</label>
+                  <label class="sg-upload-btn" for="referenceImagesBulk">批量添加</label>
+                </div>
+                <input id="referenceImagesSingle" class="file-input" type="file" accept="image/*" />
+                <input id="referenceImagesBulk" class="file-input" type="file" accept="image/*" multiple />
+                <div id="referenceImagesPreview" class="sg-asset-list"></div>
+              </div>
+
+              <div class="sg-upload-card">
+                <div class="sg-upload-head">
+                  <strong>参考视频</strong>
+                  <button type="button" class="sg-clear-btn" data-clear-assets="referenceVideos">清空</button>
+                </div>
+                <div class="sg-upload-actions">
+                  <label class="sg-upload-btn" for="referenceVideosSingle">单个添加</label>
+                  <label class="sg-upload-btn" for="referenceVideosBulk">批量添加</label>
+                </div>
+                <input id="referenceVideosSingle" class="file-input" type="file" accept="video/mp4,video/quicktime" />
+                <input id="referenceVideosBulk" class="file-input" type="file" accept="video/mp4,video/quicktime" multiple />
+                <div id="referenceVideosPreview" class="sg-asset-list"></div>
+              </div>
+
+              <div class="sg-upload-card">
+                <div class="sg-upload-head">
+                  <strong>参考音频</strong>
+                  <button type="button" class="sg-clear-btn" data-clear-assets="referenceAudios">清空</button>
+                </div>
+                <div class="sg-upload-actions">
+                  <label class="sg-upload-btn" for="referenceAudiosSingle">单个添加</label>
+                  <label class="sg-upload-btn" for="referenceAudiosBulk">批量添加</label>
+                </div>
+                <input id="referenceAudiosSingle" class="file-input" type="file" accept="audio/mpeg,audio/wav" />
+                <input id="referenceAudiosBulk" class="file-input" type="file" accept="audio/mpeg,audio/wav" multiple />
+                <div id="referenceAudiosPreview" class="sg-asset-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="advancedSheet" class="sg-sheet hidden">
+            <div class="sg-sheet-head">
+              <div>
+                <div class="sg-sheet-kicker">Advanced</div>
+                <h3>高级参数</h3>
+              </div>
+            </div>
+
+            <div class="sg-advanced-grid">
+              <div class="sg-advanced-field">
+                <label for="seed">Seed</label>
+                <input id="seed" type="number" value="-1" />
+              </div>
+              <div class="sg-advanced-field">
+                <label for="pollInterval">轮询间隔</label>
+                <input id="pollInterval" type="number" min="1" max="30" value="5" />
+              </div>
+            </div>
+
+            <div class="sg-advanced-toggles">
+              <label><input id="generateAudio" type="checkbox" checked /> 生成音频</label>
+              <label><input id="watermark" type="checkbox" /> 水印</label>
+              <label><input id="returnLastFrame" type="checkbox" checked /> 返回尾帧</label>
+              <label><input id="audioAsBase64" type="checkbox" /> 音频转 Base64</label>
+            </div>
+
+            <div id="generationTypeNote" class="sg-advanced-note">图片生成功能还未接入当前后端，切到图片生成时会先禁用提交。</div>
+          </div>
+
+          <div class="sg-composer">
+            <div class="sg-composer-head">
+              <div class="sg-composer-kicker">Video Creator</div>
+              <div class="sg-composer-hint">Enter 发送，Shift + Enter 换行</div>
+            </div>
+
+            <textarea id="prompt" class="sg-prompt" placeholder="描述你想生成的视频内容、镜头语言、主体动作和风格，例如：雨夜街头，女主回头，镜头缓慢推进，霓虹反射在地面。"></textarea>
+
+            <div class="sg-preset-row">
+              <button class="sg-suggestion-chip" type="button" data-preset="cinematic">电影感</button>
+              <button class="sg-suggestion-chip" type="button" data-preset="anime">动漫感</button>
+              <button class="sg-suggestion-chip" type="button" data-preset="product">产品广告</button>
+              <button class="sg-suggestion-chip" type="button" data-preset="vlog">Vlog</button>
+            </div>
+
+            <div class="sg-toolbar">
+              <div class="sg-toolbar-main">
+                <button id="assetToggleBtn" class="sg-tool-btn" type="button">
+                  <span class="sg-tool-btn-label">素材</span>
+                  <strong id="assetToggleText">未添加</strong>
+                </button>
+
+                <label class="sg-tool-select">
+                  <span>类型</span>
+                  <select id="generationType">
+                    <option value="video" selected>视频生成</option>
+                    <option value="image">图片生成</option>
+                  </select>
+                </label>
+
+                <div class="sg-chip-control">
+                  <span class="sg-chip-control-label">模型</span>
+                  <div class="sg-chip-group" data-chip-group="model">
+                    <button class="sg-choice-chip is-active" type="button" data-value="doubao-seedance-2-0-260128">Seedance 2.0</button>
+                    <button class="sg-choice-chip" type="button" data-value="doubao-seedance-2-0-fast-250428">Fast</button>
+                    <button class="sg-choice-chip" type="button" data-value="doubao-seedance-1-5-pro-251215">1.5 Pro</button>
+                  </div>
+                  <select id="model" class="sg-native-control">
+                    <option value="doubao-seedance-2-0-260128">Seedance 2.0</option>
+                    <option value="doubao-seedance-2-0-fast-250428">Seedance 2.0 Fast</option>
+                    <option value="doubao-seedance-1-5-pro-251215">Seedance 1.5 Pro</option>
+                  </select>
+                </div>
+
+                <div id="modeWrap" class="sg-chip-control">
+                  <span class="sg-chip-control-label">模式</span>
+                  <div class="sg-chip-group" data-chip-group="creationMode">
+                    <button class="sg-choice-chip is-active" type="button" data-value="frames">首尾帧</button>
+                    <button class="sg-choice-chip" type="button" data-value="reference">参考素材</button>
+                  </div>
+                  <select id="creationMode" class="sg-native-control">
+                    <option value="frames" selected>首尾帧模式</option>
+                    <option value="reference">参考模式</option>
+                  </select>
+                </div>
+
+                <div class="sg-chip-control">
+                  <span class="sg-chip-control-label">比例</span>
+                  <div class="sg-chip-group" data-chip-group="ratio">
+                    <button class="sg-choice-chip is-active" type="button" data-value="16:9">16:9</button>
+                    <button class="sg-choice-chip" type="button" data-value="4:3">4:3</button>
+                    <button class="sg-choice-chip" type="button" data-value="1:1">1:1</button>
+                    <button class="sg-choice-chip" type="button" data-value="3:4">3:4</button>
+                    <button class="sg-choice-chip" type="button" data-value="9:16">9:16</button>
+                    <button class="sg-choice-chip" type="button" data-value="21:9">21:9</button>
+                    <button class="sg-choice-chip" type="button" data-value="adaptive">Adaptive</button>
+                  </div>
+                  <select id="ratio" class="sg-native-control">
+                    <option value="16:9">16:9</option>
+                    <option value="4:3">4:3</option>
+                    <option value="1:1">1:1</option>
+                    <option value="3:4">3:4</option>
+                    <option value="9:16">9:16</option>
+                    <option value="21:9">21:9</option>
+                    <option value="adaptive">Adaptive</option>
+                  </select>
+                </div>
+
+                <label class="sg-tool-select is-short">
+                  <span>时长</span>
+                  <input id="duration" type="number" min="1" max="15" value="8" />
+                </label>
+              </div>
+
+              <div class="sg-toolbar-side">
+                <button id="advancedToggleBtn" class="sg-tool-btn" type="button">
+                  <span class="sg-tool-btn-label">高级</span>
+                  <strong>参数</strong>
+                </button>
+
+                <button id="submitBtn" class="sg-submit-btn" type="button">请先登录</button>
+              </div>
+            </div>
+
+            <input id="resolution" type="hidden" value="720p" />
+
+            <div class="sg-composer-foot">
+              <div id="costEstimate" class="sg-cost-pill">预计成功后扣除 80 积分</div>
+              <div id="pointsHint" class="sg-foot-text">登录后可检测当前积分是否足够。</div>
+              <div id="portalMessage" class="sg-foot-text"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="videoModal" class="sg-modal hidden">
+    <div class="sg-modal-backdrop" data-action="close-modal"></div>
+    <div class="sg-modal-dialog">
+      <div class="sg-modal-head">
+        <div>
+          <div id="modalStatusPill" class="sg-modal-kicker">预览</div>
+          <h3>视频结果</h3>
+        </div>
+        <button id="modalCloseBtn" class="sg-modal-close" type="button">关闭</button>
+      </div>
+
+      <div class="sg-modal-player-wrap">
+        <video id="modalVideo" controls playsinline></video>
+      </div>
+
+      <div class="sg-modal-actions">
+        <a id="modalDownloadBtn" class="sg-modal-download" target="_blank" rel="noopener">下载视频</a>
+      </div>
+
+      <div id="modalSummary" class="sg-modal-summary"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

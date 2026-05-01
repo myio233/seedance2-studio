@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Seedance</title>  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body class="it-home-body">
+  <header class="it-home-header">
+    <div class="it-home-header-inner">
+      <a class="it-home-brand" href="./index.html">
+        <span class="it-home-brand-icon" aria-hidden="true">S</span>
+        <span class="it-home-brand-name">Seedance</span>
+      </a>
+
+      <nav class="it-home-nav">
+        <a href="./index.html">首页</a>
+        <a href="./docs.html#base-url">文档</a>
+        <a href="./console.html">控制台</a>
+      </nav>
+
+      <div class="it-home-actions">
+        <a id="homeLoginLink" class="it-home-auth-link" href="./auth.html?mode=login&next=./create.html">登录</a>
+        <a id="homeRegisterLink" class="it-home-auth-link is-strong" href="./auth.html?mode=register&next=./create.html">注册</a>
+        <div id="homeUserChip" class="it-home-user-chip hidden">
+          <span id="homeUserAvatar" class="it-home-user-avatar">S</span>
+          <span id="homeUserName" class="it-home-user-name">Seedance</span>
+        </div>
+        <button id="homeLogoutBtn" class="it-home-auth-link hidden" type="button">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="it-home-main">
+    <div class="it-blur-ball it-blur-ball-blue"></div>
+    <div class="it-blur-ball it-blur-ball-cyan"></div>
+
+    <section class="it-home-hero">
+      <h1 class="it-home-title">
+        不排队的<br />
+        <span class="it-home-title-shine">Seedance 视频创作</span>
+      </h1>
+
+      <div class="it-home-hero-actions">
+        <button id="startCreateBtn" class="it-home-start-btn" type="button">开始创作</button>
+        <a class="it-home-api-btn" href="./console.html">API 调用</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./home.js"></script>
+</body>
+</html>

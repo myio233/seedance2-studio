@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seedance Studio | Seedance 积分</title>  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./dream.css" />
+</head>
+<body class="dream-body">
+  <div class="dream-shell">
+    <aside class="dream-sidebar">
+      <div class="dream-brand">
+        <span class="it-home-brand-icon" aria-hidden="true">S</span>
+        <div>
+          <div class="dream-brand-name">Seedance</div>
+          <div class="dream-brand-sub">points & billing</div>
+        </div>
+      </div>
+      <div class="dream-nav-group">
+        <div class="dream-nav-label">Workspace</div>
+        <a class="dream-nav-item" href="./index.html"><span>首页</span><small>返回首页</small></a>
+        <a class="dream-nav-item" href="./create.html"><span>视频创作</span><small>进入创作页</small></a>
+        <a class="dream-nav-item is-active" href="./wallet.html"><span>积分</span><small>充值与余额</small></a>
+        <a class="dream-nav-item" href="./console.html"><span>API 调用</span><small>API Key 与调用方式</small></a>
+      </div>
+      <div class="dream-side-card">
+        <div class="dream-side-kicker">Billing</div>
+        <h3>充值暂不可用</h3>
+        <p>当前钱包页面仅展示积分余额和历史订单，在线充值入口暂时关闭。</p>
+        <p>如果有需求，请加我的微信myio2333，绝对官方原价单层api，可以提供上游证明。</p>
+      </div>
+      <div class="dream-sidebar-footer">
+        <div class="dream-meta-pair"><span>站点</span><strong>Seedance Studio</strong></div>
+        <button id="walletLogoutBtn" class="dream-ghost">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="dream-main">
+      <div class="dream-page-layout">
+        <section class="dream-page-hero">
+          <div>
+            <div class="dream-panel-kicker">Wallet</div>
+            <h1>查看积分余额，并核对历史订单。</h1>
+            <p class="dream-muted">当前充值页面不可用，在线支付入口已暂时关闭。</p>
+          </div>
+          <div class="dream-balance-card">
+            <span>当前积分</span>
+            <strong id="walletPoints">0</strong>
+            <small id="walletEmail">未登录</small>
+          </div>
+        </section>
+
+        <section class="dream-page-grid">
+          <div class="dream-page-stack">
+            <section class="dream-panel">
+              <div class="dream-panel-head">
+                <div>
+                  <div class="dream-panel-kicker">Recharge</div>
+                  <h2>快捷充值</h2>
+                </div>
+              </div>
+              <div class="wallet-presets" id="walletPresets"></div>
+            </section>
+
+            <section class="dream-panel">
+              <div class="dream-panel-head">
+                <div>
+                  <div class="dream-panel-kicker">Custom</div>
+                  <h2>自定义金额</h2>
+                </div>
+              </div>
+              <div class="wallet-custom-row">
+                <input id="customAmount" type="number" min="1" step="1" placeholder="输入充值金额（元）" />
+                <button id="customRechargeBtn">暂不可用</button>
+              </div>
+              <div class="wallet-hint" id="walletHint">现在充值页面不可用。</div>
+              <div class="wallet-contact-card">
+                <strong>联系方式</strong>
+                <p>如果有需求，请加我的微信myio2333，绝对官方原价单层api，可以提供上游证明。</p>
+              </div>
+              <div class="wallet-message" id="walletMessage"></div>
+            </section>
+          </div>
+
+          <section class="dream-panel">
+            <div class="dream-panel-head">
+              <div>
+                <div class="dream-panel-kicker">Orders</div>
+                <h2>最近订单</h2>
+              </div>
+            </div>
+            <div class="wallet-orders" id="walletOrders"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./wallet.js"></script>
+</body>
+</html>
